@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>MU Online S3E2 Mini ARPG</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+
+      <header class="top-hud">
+        <div class="loc-box">
+          <span id="hud-map">LORENCIA</span>
+          <span id="hud-lvl">Lv.1</span>
+        </div>
+        <div class="inv-box">
+          <span id="hud-inv-label">INVASION</span>
+          <span id="hud-inv-timer">00:45</span>
+        </div>
+        <div class="top-actions">
+          <button id="btn-auto" type="button" class="chip">AUTO</button>
+          <button id="btn-adm" type="button" class="chip">ADM</button>
+        </div>
+      </header>
+
+      <div id="boss-bar" class="boss-bar hidden">
+        <div class="boss-meta">
+          <span>GOLDEN TANTALOS</span>
+          <span id="boss-pct">%100</span>
+        </div>
+        <div class="boss-track">
+          <div id="boss-fill" class="boss-fill"></div>
+        </div>
+      </div>
+
+      <div id="toast-layer" class="toast-layer" aria-live="polite"></div>
+
+      <section id="drawer" class="drawer hidden">
+        <div class="drawer-head">
+          <strong id="drawer-title">Panel</strong>
+          <button id="drawer-close" type="button" class="mini-btn">Kapat</button>
+        </div>
+        <div id="drawer-body" class="drawer-body"></div>
+      </section>
+
+      <div class="controls-layer">
+        <div id="joystick" class="joystick">
+          <div id="joystick-knob" class="joystick-knob"></div>
+        </div>
+
+        <div class="action-cluster">
+          <div class="pot-row">
+            <button id="btn-hp-pot" type="button" class="pot-btn hp">HP <span id="hp-pot-cnt">15</span></button>
+            <button id="btn-mp-pot" type="button" class="pot-btn mp">MP <span id="mp-pot-cnt">12</span></button>
+          </div>
+          <div class="skill-grid">
+            <button id="skill-twistingSlash" type="button" class="skill-btn">TS</button>
+            <button id="skill-deathStab" type="button" class="skill-btn">DS</button>
+            <button id="skill-ragefulBlow" type="button" class="skill-btn">RB</button>
+            <button id="skill-slash" type="button" class="skill-btn primary">VUR</button>
+          </div>
+        </div>
+      </div>
+
+      <footer class="bottom-hud">
+        <div class="vitals-row">
+          <div class="vital">
+            <span>HP</span>
+            <div class="bar"><div id="bar-hp" class="fill hp"></div></div>
+            <small id="txt-hp">620/620</small>
+          </div>
+          <div class="vital">
+            <span>MP</span>
+            <div class="bar"><div id="bar-mp" class="fill mp"></div></div>
+            <small id="txt-mp">240/240</small>
+          </div>
+          <div class="vital">
+            <span>EXP</span>
+            <div class="bar"><div id="bar-exp" class="fill exp"></div></div>
+            <small id="txt-zen">4500z</small>
+          </div>
+        </div>
+        <nav class="tab-row">
+          <button type="button" class="tab-btn" data-tab="jewel">JEWEL</button>
+          <button type="button" class="tab-btn" data-tab="socket">SOCKET</button>
+          <button type="button" class="tab-btn" data-tab="master">MASTER</button>
+          <button type="button" class="tab-btn" data-tab="stat">STAT</button>
+        </nav>
+      </footer>
+    </div>
+
+    <script type="module" src="./ui/hud.js"></script>
+  </body>
+</html>
